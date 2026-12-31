@@ -1,0 +1,24 @@
+# Security checks for the GitHub Actions workflows: https://docs.zizmor.sh
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+name: zizmor.yaml
+
+permissions:
+  contents: read
+
+jobs:
+  zizmor:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
+        with:
+          # Report as annotations and fail the job, so no extra permissions are needed
+          advanced-security: false
+          annotations: true
